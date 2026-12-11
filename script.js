@@ -367,7 +367,8 @@ powerButton.addEventListener("click", () => tryWakeComputer("power button"));
 keyboard.addEventListener("click", () => tryWakeComputer("keyboard"));
 
 document.addEventListener("keydown", (event) => {
-  if (event.key.toLowerCase() !== "w" || event.repeat) return;
+  // Chrome autofill fires keydown with no key; skip shortcuts like Ctrl+W.
+  if (event.key?.toLowerCase() !== "w" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
 
   const target = event.target;
   const isTyping = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable;
